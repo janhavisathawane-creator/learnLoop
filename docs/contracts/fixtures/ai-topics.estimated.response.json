@@ -1,0 +1,46 @@
+{
+  "topics": [
+    {
+      "key": "stacks",
+      "name": "Stacks",
+      "examWeight": 34,
+      "baseMinutes": 120,
+      "prerequisiteKeys": [],
+      "sourcePages": [1]
+    },
+    {
+      "key": "queues",
+      "name": "Queues",
+      "examWeight": 33,
+      "baseMinutes": 90,
+      "prerequisiteKeys": ["stacks"],
+      "sourcePages": [1]
+    },
+    {
+      "key": "graphs",
+      "name": "Graphs",
+      "examWeight": 33,
+      "baseMinutes": 300,
+      "prerequisiteKeys": ["stacks", "queues"],
+      "sourcePages": []
+    }
+  ],
+  "warnings": [
+    {
+      "code": "WEIGHTS_ESTIMATED",
+      "message": "The syllabus gives no marks, so all topics have equal weight. Please check them."
+    },
+    {
+      "code": "MINUTES_ESTIMATED",
+      "message": "The syllabus gives no teaching hours, so study times are estimates. Please check them."
+    },
+    {
+      "code": "PREREQUISITE_REMOVED",
+      "message": "Removed \"Stacks needs Queues\" because it made a prerequisite loop."
+    }
+  ],
+  "source": {
+    "pageCount": 1,
+    "pagesRead": 1
+  }
+}

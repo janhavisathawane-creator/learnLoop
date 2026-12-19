@@ -25,7 +25,7 @@ touches the database. Spring Boot sends `today`, and saves the sessions that com
 |---|---|---|
 | `today` | date | First day that may get a session. Sent by Spring (never read from the clock) so plans are repeatable and the demo date can be controlled. |
 | `examDate` | date | Must be after `today`. The exam day itself is **not** a study day. |
-| `minutesPerDay` | int | 0 or more. 0 is allowed: everything is dropped with a warning (Spring itself requires 15 to 600 for a student). |
+| `minutesPerDay` | int | 0 or more. 0 is allowed: every non-mastered topic is dropped with `NO_TIME` and a warning is returned; mastered topics stay `skipped` (see rule 9). Spring itself requires 15 to 600 for a student. |
 | `topics[].id` | int | Unique. |
 | `topics[].name` | string | Used only in reason text. |
 | `topics[].examWeight` | int | 1 to 100. |

@@ -1,0 +1,12 @@
+# ai-service runtime dependencies. Python 3.12 (agreed by P1 and P2).
+# Each owner adds their own lines in their own PR.
+
+# shared (P2)
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30
+python-dotenv>=1.0
+
+# ai (P2)
+python-multipart>=0.0.9   # file uploads
+pymupdf>=1.24             # PDF text with page numbers
+httpx>=0.27               # LLM provider calls

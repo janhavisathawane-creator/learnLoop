@@ -11,7 +11,6 @@ const MESSAGES = {
   MALFORMED_JSON: 'The request could not be read. Please try again.',
   // Server / service problems the student cannot fix
   AI_ERROR: 'The topic extractor had a problem. Please try again in a minute.',
-  ENGINE_ERROR: 'The planner had a problem. Please try again in a minute.',
   PYTHON_SERVICE_UNAVAILABLE: 'The AI service is not responding right now. Please try again in a minute.',
   INTERNAL_ERROR: 'Something went wrong on the server. Please try again.',
   NOT_FOUND: 'That item no longer exists. Please start again.',
@@ -23,7 +22,7 @@ const MESSAGES = {
 export const FILE_ERROR_CODES = new Set(['INVALID_FILE', 'FILE_TOO_LARGE', 'NO_TEXT_IN_PDF', 'NO_TOPICS_FOUND', 'MISSING_PART'])
 
 /** Codes where trying again can help. */
-const RETRYABLE = new Set(['AI_ERROR', 'ENGINE_ERROR', 'PYTHON_SERVICE_UNAVAILABLE', 'INTERNAL_ERROR', 'NETWORK_ERROR', 'TIMEOUT'])
+const RETRYABLE = new Set(['AI_ERROR', 'PYTHON_SERVICE_UNAVAILABLE', 'INTERNAL_ERROR', 'NETWORK_ERROR', 'TIMEOUT'])
 
 export function describeError(error) {
   const code = error?.code || 'UNEXPECTED'

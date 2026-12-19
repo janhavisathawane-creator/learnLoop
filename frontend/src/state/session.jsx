@@ -25,12 +25,7 @@ export function SessionProvider({ children }) {
     })
   }, [])
 
-  const reset = useCallback(() => {
-    sessionStorage.removeItem(STORAGE_KEY)
-    setState({})
-  }, [])
-
-  const value = useMemo(() => ({ ...state, update, reset }), [state, update, reset])
+  const value = useMemo(() => ({ ...state, update }), [state, update])
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>
 }
 

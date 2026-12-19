@@ -1,0 +1,59 @@
+{
+  "summary": {
+    "today": "2026-12-20",
+    "examDate": "2026-12-25",
+    "daysUntilExam": 5,
+    "minutesPerDay": 0,
+    "minutesAvailable": 0,
+    "minutesScheduled": 0
+  },
+  "topics": [
+    {
+      "topicId": 1,
+      "rank": null,
+      "priority": 1.95,
+      "estimatedMinutes": 39,
+      "outcome": "dropped",
+      "scheduledMinutes": 0,
+      "reasonCode": "NO_TIME",
+      "reason": "Not enough study time before the exam for Recursion."
+    },
+    {
+      "topicId": 2,
+      "rank": null,
+      "priority": 2.8,
+      "estimatedMinutes": 63,
+      "outcome": "dropped",
+      "scheduledMinutes": 0,
+      "reasonCode": "NO_TIME",
+      "reason": "Not enough study time before the exam for Trees."
+    },
+    {
+      "topicId": 4,
+      "rank": null,
+      "priority": 1.08,
+      "estimatedMinutes": 20,
+      "outcome": "dropped",
+      "scheduledMinutes": 0,
+      "reasonCode": "NO_TIME",
+      "reason": "Not enough study time before the exam for Binary Search."
+    },
+    {
+      "topicId": 3,
+      "rank": null,
+      "priority": 0.3,
+      "estimatedMinutes": 0,
+      "outcome": "skipped",
+      "scheduledMinutes": 0,
+      "reasonCode": "ALREADY_MASTERED",
+      "reason": "Arrays mastery is already 85%, so no study time is needed."
+    }
+  ],
+  "sessions": [],
+  "warnings": [
+    {
+      "code": "NO_STUDY_TIME",
+      "message": "minutesPerDay is 0, so nothing could be scheduled."
+    }
+  ]
+}

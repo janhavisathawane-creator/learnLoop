@@ -1,0 +1,145 @@
+{
+  "summary": {
+    "today": "2026-12-20",
+    "examDate": "2026-12-25",
+    "daysUntilExam": 5,
+    "minutesPerDay": 120,
+    "minutesAvailable": 600,
+    "minutesScheduled": 212
+  },
+  "topics": [
+    {
+      "topicId": 1,
+      "rank": 1,
+      "priority": 1.95,
+      "estimatedMinutes": 39,
+      "outcome": "scheduled",
+      "scheduledMinutes": 39,
+      "reasonCode": "PREREQUISITE_FIRST",
+      "reason": "Scheduled before Trees, which depends on it."
+    },
+    {
+      "topicId": 2,
+      "rank": 2,
+      "priority": 2.8,
+      "estimatedMinutes": 63,
+      "outcome": "scheduled",
+      "scheduledMinutes": 63,
+      "reasonCode": "HIGHEST_PRIORITY",
+      "reason": "Highest priority: exam weight 20, mastery 30%."
+    },
+    {
+      "topicId": 4,
+      "rank": 3,
+      "priority": 1.08,
+      "estimatedMinutes": 20,
+      "outcome": "scheduled",
+      "scheduledMinutes": 20,
+      "reasonCode": "PRIORITY_ORDER",
+      "reason": "Scheduled by priority (exam weight 12, mastery 55%)."
+    },
+    {
+      "topicId": 3,
+      "rank": null,
+      "priority": 0.3,
+      "estimatedMinutes": 0,
+      "outcome": "skipped",
+      "scheduledMinutes": 0,
+      "reasonCode": "ALREADY_MASTERED",
+      "reason": "Arrays mastery is already 85%, so no study time is needed."
+    }
+  ],
+  "sessions": [
+    {
+      "topicId": 1,
+      "date": "2026-12-20",
+      "order": 1,
+      "minutes": 39,
+      "type": "learn",
+      "reasonCode": "PREREQUISITE_FIRST",
+      "reason": "Scheduled before Trees, which depends on it."
+    },
+    {
+      "topicId": 2,
+      "date": "2026-12-20",
+      "order": 2,
+      "minutes": 32,
+      "type": "learn",
+      "reasonCode": "HIGHEST_PRIORITY",
+      "reason": "Highest priority: exam weight 20, mastery 30%."
+    },
+    {
+      "topicId": 2,
+      "date": "2026-12-20",
+      "order": 3,
+      "minutes": 31,
+      "type": "learn",
+      "reasonCode": "HIGHEST_PRIORITY",
+      "reason": "Highest priority: exam weight 20, mastery 30%."
+    },
+    {
+      "topicId": 4,
+      "date": "2026-12-21",
+      "order": 1,
+      "minutes": 20,
+      "type": "learn",
+      "reasonCode": "PRIORITY_ORDER",
+      "reason": "Scheduled by priority (exam weight 12, mastery 55%)."
+    },
+    {
+      "topicId": 1,
+      "date": "2026-12-21",
+      "order": 2,
+      "minutes": 15,
+      "type": "revise",
+      "reasonCode": "REVISION_DAY_1",
+      "reason": "Revision 1 day after learning Recursion."
+    },
+    {
+      "topicId": 2,
+      "date": "2026-12-21",
+      "order": 3,
+      "minutes": 15,
+      "type": "revise",
+      "reasonCode": "REVISION_DAY_1",
+      "reason": "Revision 1 day after learning Trees."
+    },
+    {
+      "topicId": 4,
+      "date": "2026-12-22",
+      "order": 1,
+      "minutes": 15,
+      "type": "revise",
+      "reasonCode": "REVISION_DAY_1",
+      "reason": "Revision 1 day after learning Binary Search."
+    },
+    {
+      "topicId": 1,
+      "date": "2026-12-23",
+      "order": 1,
+      "minutes": 15,
+      "type": "revise",
+      "reasonCode": "REVISION_DAY_3",
+      "reason": "Revision 3 days after learning Recursion."
+    },
+    {
+      "topicId": 2,
+      "date": "2026-12-23",
+      "order": 2,
+      "minutes": 15,
+      "type": "revise",
+      "reasonCode": "REVISION_DAY_3",
+      "reason": "Revision 3 days after learning Trees."
+    },
+    {
+      "topicId": 4,
+      "date": "2026-12-24",
+      "order": 1,
+      "minutes": 15,
+      "type": "revise",
+      "reasonCode": "REVISION_DAY_3",
+      "reason": "Revision 3 days after learning Binary Search."
+    }
+  ],
+  "warnings": []
+}

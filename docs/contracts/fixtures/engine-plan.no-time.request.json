@@ -1,0 +1,43 @@
+{
+  "today": "2026-12-20",
+  "examDate": "2026-12-25",
+  "minutesPerDay": 0,
+  "topics": [
+    {
+      "id": 1,
+      "name": "Recursion",
+      "examWeight": 15,
+      "baseMinutes": 60,
+      "mastery": 0.35,
+      "prerequisiteIds": []
+    },
+    {
+      "id": 2,
+      "name": "Trees",
+      "examWeight": 20,
+      "baseMinutes": 90,
+      "mastery": 0.3,
+      "prerequisiteIds": [
+        1
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Arrays",
+      "examWeight": 10,
+      "baseMinutes": 45,
+      "mastery": 0.85,
+      "prerequisiteIds": []
+    },
+    {
+      "id": 4,
+      "name": "Binary Search",
+      "examWeight": 12,
+      "baseMinutes": 45,
+      "mastery": 0.55,
+      "prerequisiteIds": [
+        3
+      ]
+    }
+  ]
+}

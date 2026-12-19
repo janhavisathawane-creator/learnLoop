@@ -114,23 +114,42 @@ blocked by a prerequisite which itself was dropped for lack of time.
 6. **Revisions:** 15 minutes, +1 and +3 days after the **last** learn block of a topic. Only on a study day that still has spare capacity.
 7. **Order:** repeatedly pick the highest-`priority` topic among the **available** ones (a topic is available when all its prerequisites are already placed or skipped). Ties go to the lower topic `id`. Priorities are compared as the 3-decimal values shown in the response, so anyone can reproduce the order from the response alone.
 8. `daysUntilExam` is never 0 in the priority formula, because the exam date must be after `today`.
+9. **Zero budget:** when `minutesPerDay` is 0, every **non-mastered** topic is dropped with `NO_TIME`. Topics with mastery at or above the threshold stay `skipped` (`ALREADY_MASTERED`) and are never dropped.
 
 ## Errors
+
+### What Python returns (engine to Spring)
 Same body as every other endpoint: `{ "error": "...", "message": "...", "details": [] }`. HTTP 400 for bad input.
+`details` is a list of strings, one string per problem, in the formats below.
+
+| `error` | When | `details` format |
+|---|---|---|
+| `INVALID_INPUT` | A field is out of range, a topic id is duplicated, or the JSON shape is wrong. | `"<field path>: <message>"`, e.g. `"topics[0].mastery: must be between 0 and 1"` or `"topics[2].id: duplicate id 5"` |
+| `EXAM_DATE_NOT_AFTER_TODAY` | `examDate <= today`. | empty list |
+| `UNKNOWN_PREREQUISITE` | A `prerequisiteIds` entry is not a topic id. | `"topic 2 requires unknown topic 9"`, one string per bad reference |
+| `CYCLIC_PREREQUISITES` | Prerequisites form a loop. A topic that lists itself counts as a loop. | `"cycle: 1 -> 2 -> 3 -> 1"`, one string per cycle |
+
+**Cycle format.** Topic ids are separated by ` -> `. Writing `a -> b` means topic `a` lists `b` in its `prerequisiteIds`
+(a requires b). Each string starts at the smallest id in that cycle and ends by repeating it, so the loop is visibly closed.
+A self-reference is a cycle of length one: `"cycle: 4 -> 4"`. If there are several cycles, send one string per cycle,
+ordered by their smallest topic id.
+
+FastAPI's default 422 body is **not** used. Override the validation handler so every error uses the body above.
+
+### What Spring returns to the browser when the engine call fails
+Both are HTTP 502 and use the same error body. They differ in what went wrong:
 
 | `error` | When |
 |---|---|
-| `INVALID_INPUT` | A field is out of range, a topic id is duplicated, or the JSON shape is wrong. |
-| `EXAM_DATE_NOT_AFTER_TODAY` | `examDate <= today`. |
-| `UNKNOWN_PREREQUISITE` | A `prerequisiteIds` entry is not a topic id. |
-| `CYCLIC_PREREQUISITES` | Prerequisites form a loop. `details` lists the topic ids in the loop. |
+| `PYTHON_SERVICE_UNAVAILABLE` | Spring got **no answer** from Python: connection refused, DNS failure or timeout. |
+| `ENGINE_ERROR` | Python **answered**, but with a non-2xx status, or a body Spring cannot read or that breaks this contract. Spring logs the engine's own error code and adds it to `details`, e.g. `"engine error: CYCLIC_PREREQUISITES"`. |
 
-FastAPI's default 422 body is **not** used. Override the validation handler so every error uses the body above.
-Spring treats any non-2xx answer from Python as `ENGINE_ERROR` (HTTP 502) toward the browser.
+Spring checks the input (cycles, exam date, ranges) before it calls Python. So an engine 400 that reaches Spring means a
+bug or a contract mismatch, not a user mistake. That is why it is reported as `ENGINE_ERROR`.
 
 ## Fixtures
 - `fixtures/engine-plan.happy.request.json` / `.response.json`: normal case, with one skipped topic.
-- `fixtures/engine-plan.no-time.request.json` / `.response.json`: `minutesPerDay` is 0, so nothing is scheduled.
+- `fixtures/engine-plan.no-time.request.json` / `.response.json`: `minutesPerDay` is 0, so nothing is scheduled. The three non-mastered topics are dropped with `NO_TIME`; mastered Arrays stays `skipped`.
 
 Still to add: `/engine/replan` (Day 3, same shapes plus the current sessions and a trigger), and `/engine/mastery`,
 `/engine/difficulty`, `/engine/gaps`.

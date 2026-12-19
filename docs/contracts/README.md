@@ -28,7 +28,16 @@ To change anything here: open a contract PR first and tell the other owners. Nev
 
 Codes used so far: `VALIDATION_FAILED`, `MALFORMED_JSON`, `MISSING_PARAMETER`, `MISSING_PART`, `INVALID_PARAMETER`,
 `INVALID_FILE`, `FILE_TOO_LARGE`, `NOT_FOUND`, `SESSION_NOT_FOUND`, `QUESTION_NOT_FOUND`, `NO_QUESTION_AVAILABLE`,
-`PYTHON_SERVICE_UNAVAILABLE` (HTTP 502), `INTERNAL_ERROR` (HTTP 500).
+`PYTHON_SERVICE_UNAVAILABLE` (HTTP 502), `ENGINE_ERROR` (HTTP 502), `INTERNAL_ERROR` (HTTP 500).
+
+The two 502 codes mean different things:
+
+| `error` | Meaning |
+|---|---|
+| `PYTHON_SERVICE_UNAVAILABLE` | Spring got **no answer** from the Python service: connection refused, DNS failure or timeout. |
+| `ENGINE_ERROR` | Python **answered**, but with a non-2xx status or a body Spring cannot read or that breaks the contract. The engine's own error code is added to `details`, e.g. `"engine error: CYCLIC_PREREQUISITES"`. |
+
+`details` is always a list of strings. The Python-side error codes and their `details` formats are in `engine-plan.md`.
 
 ## Public endpoints (Spring Boot)
 
@@ -55,4 +64,5 @@ Run the backend and save the real mock responses as fixtures, for example:
 curl http://localhost:8080/plan > docs/contracts/fixtures/plan.json
 ```
 
-The Java classes in `backend/src/main/java/com/learnloop/backend/dto/Dtos.java` are the exact shape of every request and response.
+The shapes of requests and responses are defined by the files in this folder: this README, `engine-plan.md` and `fixtures/`.
+The Spring Boot DTO classes are added later in LL-04 (`backend/`) and must match these files. If they ever differ, the files in this folder win.

@@ -1,6 +1,6 @@
 # Contract: `POST /engine/plan` (Python engine, called only by Spring Boot)
 
-Status: **proposed by P3, to be confirmed by P1.** Items marked **[P1 confirm]** are rules the engine owner decides.
+Status: **agreed with P1 (Samarth) in the review of PR #2.** The engine owner (P1) decides the plan rules below; rule 7 (ordering) is P1's wording, and the `NO_TIME` precedence rule under the reason codes is P3's answer to P1's question.
 Conventions follow `docs/contracts/README.md`: camelCase, ISO dates, integer minutes, mastery 0 to 1.
 Python tip: use Pydantic with `alias_generator=to_camel` and `populate_by_name=True`, so Python keeps snake_case.
 
@@ -68,8 +68,20 @@ See `fixtures/engine-plan.happy.*.json` for the full verified example.
 | `scheduledMinutes` | Total **learn** minutes placed (revisions not counted). |
 | `reasonCode` / `reason` | Machine code + readable sentence. |
 
-Topic `reasonCode` values: `HIGHEST_PRIORITY`, `PREREQUISITE_FIRST`, `PRIORITY_ORDER`, `NO_TIME`,
-`PREREQUISITE_DROPPED`, `ALREADY_MASTERED`.
+Topic `reasonCode` values and exactly when each one applies:
+
+| Code | Applies when |
+|---|---|
+| `HIGHEST_PRIORITY` | The topic has the highest `priority` among all **scheduled** topics. |
+| `PREREQUISITE_FIRST` | The topic is placed ahead of a scheduled topic with a **higher** priority, because that topic depends on it. |
+| `PRIORITY_ORDER` | Any other scheduled topic. |
+| `NO_TIME` | The topic was tried and did not fully fit. Also used for **every** non-skipped topic when `minutesPerDay` is 0. |
+| `PREREQUISITE_DROPPED` | The topic was never tried because a prerequisite (directly or further up the chain) was dropped. |
+| `ALREADY_MASTERED` | `outcome` is `skipped`. |
+
+**Precedence:** `NO_TIME` wins over `PREREQUISITE_DROPPED` whenever there is no study capacity at all (`minutesPerDay` is 0).
+The real cause is the empty budget, not a prerequisite chain. `PREREQUISITE_DROPPED` is only for a topic that was
+blocked by a prerequisite which itself was dropped for lack of time.
 
 ### `sessions[]`: the plan. Spring adds `id` and `status: "planned"` when it saves them.
 | Field | Meaning |
@@ -93,14 +105,14 @@ Topic `reasonCode` values: `HIGHEST_PRIORITY`, `PREREQUISITE_FIRST`, `PRIORITY_O
 5. A topic is either fully scheduled or dropped. It is never half-scheduled.
 6. Same request gives the same response.
 
-## Rules proposed for the plan **[P1 confirm each one]**
+## Plan rules (confirmed by P1)
 1. **Study days** are `today` up to the day before `examDate`. Exam tomorrow gives exactly one study day.
 2. **Rounding:** `estimatedMinutes` rounds half up to a whole minute, minimum 15.
 3. **Skipped topics:** `mastery >= 0.8` means no study time (`skipped`). The equality case is included. A skipped prerequisite counts as satisfied.
 4. **Block size:** `maxBlock = min(45, minutesPerDay)`. A topic's time is split into `ceil(estimated / maxBlock)` blocks of nearly equal size (63 minutes becomes 32 + 31). A block is never split across days.
 5. **Dropping:** a topic that cannot be fully placed is dropped (`NO_TIME`). Topics that depend on a dropped topic are dropped too (`PREREQUISITE_DROPPED`).
 6. **Revisions:** 15 minutes, +1 and +3 days after the **last** learn block of a topic. Only on a study day that still has spare capacity.
-7. **Order:** by priority, highest first, with prerequisites always pulled in ahead of the topic that needs them.
+7. **Order:** repeatedly pick the highest-`priority` topic among the **available** ones (a topic is available when all its prerequisites are already placed or skipped). Ties go to the lower topic `id`. Priorities are compared as the 3-decimal values shown in the response, so anyone can reproduce the order from the response alone.
 8. `daysUntilExam` is never 0 in the priority formula, because the exam date must be after `today`.
 
 ## Errors

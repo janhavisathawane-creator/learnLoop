@@ -1,0 +1,17 @@
+{
+  "id": 1,
+  "studentId": 1,
+  "name": "Data Structures",
+  "examDate": "2026-12-28",
+  "topics": [
+    { "id": 1, "name": "Arrays", "examWeight": 15, "baseMinutes": 45, "mastery": 0, "prerequisiteIds": [], "sourcePages": [1] },
+    { "id": 2, "name": "Binary Search", "examWeight": 20, "baseMinutes": 60, "mastery": 0, "prerequisiteIds": [1], "sourcePages": [1, 2] },
+    { "id": 3, "name": "Recursion", "examWeight": 20, "baseMinutes": 90, "mastery": 0, "prerequisiteIds": [], "sourcePages": [2] },
+    { "id": 4, "name": "Trees", "examWeight": 25, "baseMinutes": 120, "mastery": 0, "prerequisiteIds": [3], "sourcePages": [3] },
+    { "id": 5, "name": "Graphs", "examWeight": 20, "baseMinutes": 150, "mastery": 0, "prerequisiteIds": [4], "sourcePages": [] }
+  ],
+  "warnings": [
+    { "code": "MINUTES_ESTIMATED", "message": "The syllabus gives no teaching hours, so study times are estimates. Please check them." },
+    { "code": "PREREQUISITE_REMOVED", "message": "Removed \"Recursion needs Trees\" because it made a prerequisite loop." }
+  ]
+}

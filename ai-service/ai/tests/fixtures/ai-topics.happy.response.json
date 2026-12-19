@@ -1,0 +1,49 @@
+{
+  "topics": [
+    {
+      "key": "arrays",
+      "name": "Arrays",
+      "examWeight": 15,
+      "baseMinutes": 180,
+      "prerequisiteKeys": [],
+      "sourcePages": [1]
+    },
+    {
+      "key": "linked-lists",
+      "name": "Linked Lists",
+      "examWeight": 15,
+      "baseMinutes": 180,
+      "prerequisiteKeys": ["arrays"],
+      "sourcePages": [1]
+    },
+    {
+      "key": "recursion",
+      "name": "Recursion",
+      "examWeight": 20,
+      "baseMinutes": 240,
+      "prerequisiteKeys": [],
+      "sourcePages": [1, 2]
+    },
+    {
+      "key": "binary-search",
+      "name": "Binary Search",
+      "examWeight": 20,
+      "baseMinutes": 180,
+      "prerequisiteKeys": ["arrays"],
+      "sourcePages": [2]
+    },
+    {
+      "key": "trees",
+      "name": "Trees",
+      "examWeight": 30,
+      "baseMinutes": 360,
+      "prerequisiteKeys": ["recursion", "linked-lists"],
+      "sourcePages": [2]
+    }
+  ],
+  "warnings": [],
+  "source": {
+    "pageCount": 2,
+    "pagesRead": 2
+  }
+}

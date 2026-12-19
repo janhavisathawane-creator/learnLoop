@@ -1,0 +1,5 @@
+{
+  "error": "NO_TEXT_IN_PDF",
+  "message": "No text could be read from this PDF. It may be a scanned image. Please upload a PDF with selectable text.",
+  "details": ["pages with text: 0 of 3"]
+}
